@@ -34,5 +34,6 @@ export default async function(el){
       }catch(x){toast(x.message);}});
   }
   try{await pintar();}catch(x){el.innerHTML=`<p class="vacio">No se pudo cargar: ${esc(x.message)}. Revisa tu conexión y recarga la página.</p>`;}
+  document.onvisibilitychange=()=>{if(!document.hidden&&(!location.hash||location.hash==='#ventas')&&!document.querySelector('dialog'))pintar().catch(()=>{});}; // al volver a la app, se actualiza
   timer=setInterval(()=>{const h=location.hash.slice(1);if(h&&h!=='ventas')return clearInterval(timer);if(!document.querySelector('dialog'))pintar().catch(()=>{});},30000);
 }
