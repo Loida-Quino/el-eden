@@ -6,7 +6,7 @@ export default async function(el){
   async function pintar(){
     try{
       const r=await api(`/reportes?desde=${desde}&hasta=${hasta}`),url=localStorage.getItem('pbi_url')||'';
-      const resumen=`<div class="stats"><div><small>Ingresos</small><b>${bs(r.total.total)}</b></div><div><small>Usos de sauna</small><b>${r.total.usos}</b></div><div><small>Promedio por uso</small><b>${bs(r.total.usos?r.total.total/r.total.usos:0)}</b></div></div>
+      const resumen=`<div class="stats"><div><small>Ingresos  </small><b>${bs(r.total.total)}</b></div><div><small>Usos de sauna   </small><b>${r.total.usos}</b></div><div><small>Promedio por uso  </small><b>${bs(r.total.usos?r.total.total/r.total.usos:0)}</b></div></div>
         <h2>Ingresos por día</h2>${barras(r.porDia,'dia','total',bs)}<h2>Servicios más usados</h2>${barras(r.porTipo,'nombre','usos')}
         <h2>Tiempo elegido</h2>${barras(r.porDuracion,'nombre','usos')}<h2>Ocupación por horario</h2>${barras(r.porHora,'hora','usos')}
         <h2>Clientes frecuentes</h2>${tabla([['Cliente',c=>c.nombre],['Visitas',c=>c.visitas],['Total',c=>bs(c.total)]],r.clientes)}
