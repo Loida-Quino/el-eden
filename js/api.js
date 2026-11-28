@@ -22,7 +22,7 @@ const agrupa=(vs,key)=>{const m=new Map();vs.forEach(v=>{const k=key(v),o=m.get(
 export async function api(url,metodo='GET',b={}){
   const[ruta,qs]=url.split('?'),[, r,id]=ruta.split('/'),q=new URLSearchParams(qs||''),fail=m=>{throw new Error(m);};
   if(!sb){if(r==='login')fail('Falta configurar js/config.js con los datos de Supabase');location.href='login.html';return new Promise(()=>{});}
-  if(r==='login'){yoC=null;const{error}=await sb.auth.signInWithPassword({email:String(b.usuario||'').trim(),password:b.clave});if(error)fail('Correo o contraseña incorrectos');return yo();}
+  if(r==='login'){yoC=null;const{error}=await sb.auth.signInWithPassword({email:String(b.usuario||'').trim(),password:b.clave});if(error)fail(error.message==='Invalid login credentials'?'Correo o contraseña incorrectos':'Error de Supabase: '+error.message);return yo();}
   const me=await yo();if(!me){location.href='login.html';return new Promise(()=>{});}
   const admin=me.rol==='admin';
   if(r==='logout'){yoC=null;await sb.auth.signOut();return{};}
